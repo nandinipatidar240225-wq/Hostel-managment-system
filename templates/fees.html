@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<h1>Fees</h1>{% if session.role=='admin' %}<form method="post"><input type="hidden" name="token" value="{{ session.token }}"><select name="student_id" required>{% for s in students %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select><input name="month" placeholder="Month" required><input type="number" min="1" name="amount" placeholder="Amount" required><button>Add fee</button></form>{% endif %}
+<div class="wrap"><table><tr><th>Student</th><th>Month</th><th>Amount</th><th>Status</th><th></th></tr>{% for f in rows %}<tr><td>{{ f.name }}</td><td>{{ f.month }}</td><td>₹{{ f.amount }}</td><td>{{ f.status }}</td><td>{% if session.role=='admin' and f.status!='Paid' %}<form method="post"><input type="hidden" name="token" value="{{ session.token }}"><button name="paid" value="{{ f.id }}">Mark paid</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+{% endblock %}

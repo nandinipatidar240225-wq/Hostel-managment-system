@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<h1>Complaints</h1>{% if session.role=='student' %}<form method="post"><input type="hidden" name="token" value="{{ session.token }}"><textarea name="message" maxlength="500" placeholder="Describe the problem" required></textarea><button>Send complaint</button></form>{% endif %}
+<div class="wrap"><table><tr><th>Student</th><th>Complaint</th><th>Status</th><th></th></tr>{% for c in rows %}<tr><td>{{ c.name }}</td><td>{{ c.message }}</td><td>{{ c.status }}</td><td>{% if session.role=='admin' and c.status=='Open' %}<form method="post"><input type="hidden" name="token" value="{{ session.token }}"><button name="resolve" value="{{ c.id }}">Resolve</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+{% endblock %}

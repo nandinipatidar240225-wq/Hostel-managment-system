@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<h1>Rooms</h1><form method="post"><input type="hidden" name="token" value="{{ session.token }}"><input name="number" placeholder="Room no" required><input type="number" min="1" name="capacity" placeholder="Beds" required><button>Add room</button></form>
+<div class="wrap"><table><tr><th>Room</th><th>Beds</th><th>Vacant</th></tr>{% for r in rows %}<tr><td>{{ r.number }}</td><td>{{ r.capacity }}</td><td>{{ r.capacity - r.used }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

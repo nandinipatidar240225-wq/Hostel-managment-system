@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}
+<h1>Home</h1><div class="stats">{% for k,v in (stats or {}).items() %}<div>{{ k }}<b>{{ v }}</b></div>{% endfor %}</div>
+{% endblock %}

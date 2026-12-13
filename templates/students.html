@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h1>Students</h1><form method="post"><input type="hidden" name="token" value="{{ session.token }}"><input name="name" placeholder="Name" required><input name="roll" placeholder="Roll no" required><input name="phone" placeholder="Phone"><input type="password" name="password" placeholder="Password" required><button>Add student</button></form>
+{% for s in rows %}<p><b>{{ s.roll }}</b>, room {{ s.room or 'not allotted' }}</p>
+<form method="post" action="/students/{{ s.id }}/edit"><input type="hidden" name="token" value="{{ session.token }}"><input name="name" value="{{ s.name }}" required><input name="phone" value="{{ s.phone }}"><select name="room_id"><option value="">Keep room</option>{% for r in rooms %}<option value="{{ r.id }}">{{ r.number }}</option>{% endfor %}</select><button>Save</button></form>
+<form method="post" action="/students/{{ s.id }}/delete"><input type="hidden" name="token" value="{{ session.token }}"><button>Delete {{ s.name }}</button></form><hr>{% else %}<p>No students yet. Add one above.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hostel Management</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header><strong>Hostel Management</strong>
+{% if session.uid %}<a href="/dashboard">Home</a>{% if session.role=='admin' %}<a href="/students">Students</a><a href="/rooms">Rooms</a>{% endif %}<a href="/fees">Fees</a><a href="/complaints">Complaints</a><a href="/logout">Log out</a>{% endif %}</header>
+<main>{% for m in get_flashed_messages() %}<p class="msg">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main></body></html>
